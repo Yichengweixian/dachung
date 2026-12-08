@@ -57,3 +57,6 @@ tests/test_proxy_energy_feasibility.py -text
 
 results/optimization/U15-*/** -text
 instructions/studies/U15-week-storage/** -text
+
+results/optimization/U16-*/** -text
+instructions/studies/U16-week-joint/** -text

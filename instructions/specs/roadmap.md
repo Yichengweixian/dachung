@@ -130,3 +130,5 @@ U00 → U06 → U07 → U08。完成后即可支撑一次有"优化模型 + 渗�
 - U15 固定储能一周跨日对照，见 instructions/studies/U15-week-storage/decision-rule.md。
 
 2026-12-08 | U15 固定储能跨日对照 | complete/supported | U15-v02 两次 Optimal；B−A 成本 -142891.83 元，弃电 -189.213 MWh，缺供 -3.532 MWh。v01 参数绑定失败，0 次求解。详见 instructions/studies/U15-week-storage/findings.md。
+
+- U16 固定周数据连续 E/P 联合选型，见 studies/U16-week-joint/。
