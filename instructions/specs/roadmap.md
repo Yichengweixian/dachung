@@ -140,3 +140,5 @@ U00 → U06 → U07 → U08。完成后即可支撑一次有"优化模型 + 渗�
 2026-12-08 | U17-v01 跨周配置迁移 | blocked/invalid | 352 候选、3 窗口冻结；富余周大配置 A/B 两组 Optimal 且零缺供，小配置 A 在 60 秒未证明 Optimal 即停。3 次固定调用、0 次自由、15 案未运行；无三周选型结论。专项 3/3、全量 172/172。见 instructions/studies/U17-week-transfer/findings.md。
 
 - U17R01 单案 300 秒时限诊断，独立于 U17 验收。
+
+2026-12-08 | U17R01-v01 单案 300 秒诊断 | complete/inconclusive | surplus_A_small 未证明 Optimal；CBC 搜索 300.50 秒，上界约 5608685.7 元、下界 5608283.593 元。保存向量互斥失败，未取得可审计的整数调度。仅一次正式调用，详见 instructions/studies/U17R01-surplus-time-limit/findings.md。

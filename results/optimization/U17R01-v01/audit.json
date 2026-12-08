@@ -1,0 +1,126 @@
+{
+  "passed": false,
+  "failed_checks": [
+    "simultaneous_charge_discharge"
+  ],
+  "max_residual": 1.8047785488306545e-11,
+  "residuals": {
+    "input_hour": 0.0,
+    "input_load": 0.0,
+    "input_wind": 0.0,
+    "input_solar": 0.0,
+    "nonnegative_thermal": 0.0,
+    "nonnegative_wind_used": 0.0,
+    "nonnegative_solar_used": 0.0,
+    "nonnegative_wind_curt": 0.0,
+    "nonnegative_solar_curt": 0.0,
+    "nonnegative_charge": 0.0,
+    "nonnegative_discharge": 0.0,
+    "nonnegative_unserved": 0.0,
+    "nonnegative_energy_start_MWh": 0.0,
+    "nonnegative_energy_MWh": 0.0,
+    "power_balance": 8.526512829121202e-14,
+    "wind_decomposition": 1.4210854715202004e-14,
+    "solar_decomposition": 2.842170943040401e-14,
+    "thermal_bounds": 0.0,
+    "thermal_ramp": 7.105427357601002e-15,
+    "unserved_bounds": 0.0,
+    "charge_bounds": 7.105427357601002e-15,
+    "discharge_bounds": 1.4210854715202004e-14,
+    "bounds_energy_start_MWh": 3.069544618483633e-12,
+    "bounds_energy_MWh": 3.069544618483633e-12,
+    "initial_energy": 1.6768808563938364e-12,
+    "state_continuity": 0.0,
+    "energy_recurrence": 1.8047785488306545e-11,
+    "terminal_energy": 0.0,
+    "soc_definition": 0.0
+  },
+  "simultaneous_periods": [
+    {
+      "hour": 2,
+      "charge": 24.744816031487634,
+      "discharge": 24.195183968512243
+    },
+    {
+      "hour": 7,
+      "charge": 34.294999999999995,
+      "discharge": 14.644999999999994
+    },
+    {
+      "hour": 24,
+      "charge": 27.024816031487667,
+      "discharge": 21.915183968512398
+    },
+    {
+      "hour": 31,
+      "charge": 32.01499999999999,
+      "discharge": 16.925000000000004
+    },
+    {
+      "hour": 72,
+      "charge": 31.098054043881298,
+      "discharge": 17.841945956118682
+    },
+    {
+      "hour": 73,
+      "charge": 2.217714681434548,
+      "discharge": 46.72228531856544
+    },
+    {
+      "hour": 79,
+      "charge": 13.53846153850528,
+      "discharge": 12.218461538505288
+    },
+    {
+      "hour": 99,
+      "charge": 4.828863337659475,
+      "discharge": 44.11113666234047
+    },
+    {
+      "hour": 104,
+      "charge": 30.994999999999994,
+      "discharge": 17.945
+    },
+    {
+      "hour": 121,
+      "charge": 25.954816031487656,
+      "discharge": 22.985183968512427
+    },
+    {
+      "hour": 127,
+      "charge": 33.085,
+      "discharge": 15.854999999999993
+    },
+    {
+      "hour": 144,
+      "charge": 46.97,
+      "discharge": 1.9699999999999993
+    },
+    {
+      "hour": 145,
+      "charge": 16.58981603148764,
+      "discharge": 32.350183968512354
+    },
+    {
+      "hour": 147,
+      "charge": 0.9949999999999969,
+      "discharge": 47.945
+    },
+    {
+      "hour": 151,
+      "charge": 43.42499999999999,
+      "discharge": 5.51499999999999
+    }
+  ],
+  "saved_native_objective": 5606549.817373843,
+  "reset_error_MWh": 1.6768808563938364e-12,
+  "midnight_ramps_MW": [
+    0.0,
+    7.789999999999999,
+    -30.0,
+    0.0,
+    0.0,
+    -19.519999999999996
+  ],
+  "classification": "saved vector failed physical audit"
+}

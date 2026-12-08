@@ -1,0 +1,11 @@
+{
+  "native_status": "Stopped on time limit",
+  "upper_CNY": 1e+50,
+  "lower_CNY": 5608283.593,
+  "absolute_gap_CNY": 1e+50,
+  "relative_gap": 1.0,
+  "source": {
+    "upper": "final",
+    "lower": "final"
+  }
+}

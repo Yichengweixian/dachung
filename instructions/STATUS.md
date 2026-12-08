@@ -170,3 +170,5 @@ U00仅有baseline_manifest及基线测试，不冒充全部正式验收。
 2026-12-08 | U16-v01 周内联合选型 | complete/supported | 4 次 Optimal，锁定重现 U15。允许跨日后，自由配置由 907.874 MWh / 53.480 MW 变为 490.382 MWh / 48.940 MW，成本降低 749127.34 元，弃电、缺供均保持零。3 项专项、169 项全量测试通过。见 instructions/studies/U16-week-joint/findings.md。
 
 2026-12-08 | U17-v01 跨周配置迁移 | blocked/invalid | 352 候选、3 窗口冻结；富余周大配置 A/B 两组 Optimal 且零缺供，小配置 A 在 60 秒未证明 Optimal 即停。3 次固定调用、0 次自由、15 案未运行；无三周选型结论。专项 3/3、全量 172/172。见 instructions/studies/U17-week-transfer/findings.md。
+
+2026-12-08 | U17R01-v01 单案 300 秒诊断 | complete/inconclusive | surplus_A_small 未证明 Optimal；CBC 搜索 300.50 秒，上界约 5608685.7 元、下界 5608283.593 元。保存向量互斥失败，未取得可审计的整数调度。仅一次正式调用，详见 instructions/studies/U17R01-surplus-time-limit/findings.md。

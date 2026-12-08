@@ -1,0 +1,11 @@
+{
+  "native_status": "Stopped on time limit",
+  "upper_CNY": 5608685.7,
+  "lower_CNY": 5608283.593,
+  "absolute_gap_CNY": 402.10699999984354,
+  "relative_gap": 7.16936233385022e-05,
+  "source": {
+    "upper": "partial search at 300.50 CBC seconds (printed precision)",
+    "lower": "final"
+  }
+}
