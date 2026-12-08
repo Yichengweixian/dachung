@@ -134,3 +134,5 @@ U00 → U06 → U07 → U08。完成后即可支撑一次有"优化模型 + 渗�
 - U16 固定周数据连续 E/P 联合选型，见 studies/U16-week-joint/。
 
 2026-12-08 | U16-v01 周内联合选型 | complete/supported | 4 次 Optimal，锁定重现 U15。允许跨日后，自由配置由 907.874 MWh / 53.480 MW 变为 490.382 MWh / 48.940 MW，成本降低 749127.34 元，弃电、缺供均保持零。3 项专项、169 项全量测试通过。见 instructions/studies/U16-week-joint/findings.md。
+
+- U17 三个连续周配置迁移与重新选型，见 instructions/studies/U17-week-transfer/。
