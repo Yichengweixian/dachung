@@ -19,7 +19,7 @@ class DispatchSolveError(RuntimeError):
 
 
 def solve_dispatch(data, storage, thermal, economics, time_step_hours=1.0, terminal=True,
-                   mutual_exclusion=False):
+                   mutual_exclusion=False, reset_hours=()):
     """Return dispatch and solver evidence; do not apply physical acceptance tests."""
     validate_input_data(data, time_step_hours=time_step_hours)
     s = StorageParameters(**storage)
@@ -49,6 +49,10 @@ def solve_dispatch(data, storage, thermal, economics, time_step_hours=1.0, termi
     model += energy[0] == s.soc_initial * s.energy_capacity_MWh
     if terminal:
         model += energy[-1] == energy[0]
+    for hour in reset_hours:
+        if type(hour) is not int or not 0 < hour < count:
+            raise ValueError('Intermediate reset must be inside the horizon')
+        model += energy[hour] == energy[0]
     for i, row in enumerate(data.itertuples(index=False)):
         v = {name: variables[name][i] for name in fields}
         model += v["thermal"] >= minimum

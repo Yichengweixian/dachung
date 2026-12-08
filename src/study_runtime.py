@@ -30,8 +30,8 @@ def configuration():
     thermal["thermal_max_MW"]=cfg["no_storage"]["thermal_max_MW"]
     return cfg, cfg["storage"], thermal, EconomicParameters(**cfg["economics"]["parameters"])
 
-def evaluate_case(data, storage, thermal, economics, dt=1., terminal=True):
-    q, info=solve_dispatch(data,storage,thermal,asdict(economics),dt,terminal,mutual_exclusion=True)
+def evaluate_case(data, storage, thermal, economics, dt=1., terminal=True, reset_hours=()):
+    q, info=solve_dispatch(data,storage,thermal,asdict(economics),dt,terminal,mutual_exclusion=True, reset_hours=reset_hours)
     checks=audit_dispatch(q,data,storage,thermal,dt,terminal)
     if not checks["passed"]:
         raise ValueError(str(checks))
@@ -66,7 +66,7 @@ class StudyRun:
         dump(self.out/"run_manifest.json",self.manifest)
     def case(self,name,data,storage,thermal,economics,dt=1.,terminal=True):
         try:
-            q,row,info=evaluate_case(data,storage,thermal,economics,dt,terminal)
+            q,row,info=evaluate_case(data,storage,thermal,economics,dt,terminal,reset_hours)
             q.to_csv(self.out/(name+"_hourly.csv"),index=False,float_format="%.17g",encoding="utf-8")
             saved=pd.read_csv(self.out/(name+"_hourly.csv"))
             audit=audit_dispatch(saved,data,storage,thermal,dt,terminal)
