@@ -64,7 +64,7 @@ class StudyRun:
                            list((ROOT/"src").glob("*.py"))+list((ROOT/"scripts").glob("*.py"))+list(ROOT.glob("run_*.py"))},
                        "packages":{p:importlib.metadata.version(p) for p in ("numpy","pandas","matplotlib","pulp")}}
         dump(self.out/"run_manifest.json",self.manifest)
-    def case(self,name,data,storage,thermal,economics,dt=1.,terminal=True):
+    def case(self,name,data,storage,thermal,economics,dt=1.,terminal=True,reset_hours=()):
         try:
             q,row,info=evaluate_case(data,storage,thermal,economics,dt,terminal,reset_hours)
             q.to_csv(self.out/(name+"_hourly.csv"),index=False,float_format="%.17g",encoding="utf-8")

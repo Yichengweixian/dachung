@@ -14,3 +14,8 @@ class WeeklyBoundaryTest(unittest.TestCase):
         np.testing.assert_allclose(q.energy_MWh.iloc[[11, 23]], q.energy_start_MWh.iloc[0],
                                    atol=1e-6, rtol=0)
 
+
+    def test_runner_accepts_reset_hours(self):
+        from inspect import signature
+        from src.study_runtime import StudyRun
+        signature(StudyRun.case).bind(None, 'A', None, None, None, None, reset_hours=(24,))
