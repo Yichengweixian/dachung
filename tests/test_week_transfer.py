@@ -24,3 +24,14 @@ class TransferTests(unittest.TestCase):
             np.testing.assert_array_equal(q.hour,np.arange(168))
             np.testing.assert_array_equal(q[["wind","solar","load"]],data.iloc[i:i+168][["wind","solar","load"]])
 
+
+    def test_nested_cost_checks(self):
+        from run_week_transfer import verify_order
+        rows = {k: {"total_cost_CNY": 10.} for k in ("A_free","B_large","B_small")}
+        verify_order(rows,"B","free",10.0000001)
+        with self.assertRaises(ValueError):
+            verify_order(rows,"B","free",10.1)
+        rows["B_small"]["total_cost_CNY"] = 9.
+        with self.assertRaises(ValueError):
+            verify_order(rows,"B","free",10.)
+

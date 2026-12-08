@@ -1,0 +1,3 @@
+case,E_MWh,P_MW,thermal_cost_CNY,curtailment_cost_CNY,load_shedding_cost_CNY,storage_variable_om_CNY,storage_investment_allocated_CNY,storage_fixed_om_CNY,total_cost_CNY,curtailment_MWh,unserved_MWh,unserved_hours,max_unserved_MW,week,rule,design,boundary
+surplus_A_large,907.8744078944001,53.48048476452,3813597.7027371656,365932.2691483605,0.0,22337.762749999885,1371598.938895976,284734.5590254319,5858201.2325569345,1829.6613457418023,0.0,0,0.0,surplus,A,large,none
+surplus_B_large,907.8744078944001,53.48048476452,3780845.691874997,347436.4127425529,0.0,22236.137375000086,1371598.938895976,284734.5590254319,5806851.739913958,1737.1820637127646,0.0,0,0.0,surplus,B,large,none
