@@ -49,6 +49,17 @@ def bounds(log):
     status=result[-1].strip() if result else "no final native status"
     upper,lower=number("Objective value"),number("Lower bound")
     source={"upper":"final","lower":"final"}
+    if upper is not None and abs(upper)>=1e49:
+        upper=None  # CBC may print its infinity sentinel after a time stop.
+    partial=re.findall(r"Partial search - best objective ([-+.\deE]+) \(best possible ([-+.\deE]+)\).*?\(([\d.]+) seconds\)",log)
+    if partial:
+        u,l,t=partial[-1]
+        if upper is None and abs(float(u))<1e49:
+            upper=float(u)
+            source["upper"]=f"partial search at {t} CBC seconds (printed precision)"
+        if lower is None:
+            lower=float(l)
+            source["lower"]=f"partial search at {t} CBC seconds"
     progress=re.findall(r"([-+.\deE]+) best solution, best possible ([-+.\deE]+) \(([\d.]+) seconds\)",log)
     if status=="Optimal solution found" and upper is not None:
         lower=upper
@@ -88,6 +99,14 @@ def audit_solution(out,data,s,t,e):
     q["soc"]=q.energy_MWh/s["energy_capacity_MWh"]
     q.to_csv(out/"hourly.csv",index=False,float_format="%.17g")
     saved=pd.read_csv(out/"hourly.csv",float_precision="round_trip")
+    from src.optimization_validation import audit_dispatch
+    audit=audit_dispatch(saved,data,s,t)
+    audit.update(saved_native_objective=objective,
+                 reset_error_MWh=float(abs(saved.energy_MWh.iloc[np.array(DAYS)-1]-s["soc_initial"]*s["energy_capacity_MWh"]).max()),
+                 midnight_ramps_MW=saved.thermal.diff().iloc[list(DAYS[:-1])].tolist())
+    if not audit["passed"] or audit["reset_error_MWh"]>=1e-6:
+        audit.update(passed=False,classification="saved vector failed physical audit")
+        return None,audit
     return readback(saved,data,s,t,e,{"precision":{"native_objective":objective}},DAYS,"surplus_A_small")
 
 
@@ -130,7 +149,8 @@ def main(run_id):
         audit={"passed":False,"classification":"no saved feasible solution"}
         if (out/"solution.bin").exists() and report["upper_CNY"] is not None:
             row,audit=audit_solution(out,data,s,t,e)
-            audit.update(metrics=row,classification="optimal" if optimal else "feasible, optimality unproven")
+            if audit["passed"]:
+                audit.update(metrics=row,classification="optimal" if optimal else "feasible, optimality unproven")
         dump(out/"audit.json",audit)
         if optimal and not audit["passed"]:
             raise ValueError("Optimal status without feasible audited solution")

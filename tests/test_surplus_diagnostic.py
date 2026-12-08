@@ -14,3 +14,10 @@ class NativeStatusTest(unittest.TestCase):
         self.assertEqual(r["absolute_gap_CNY"],2.)
         self.assertIn("2.15",r["source"]["lower"])
 
+
+    def test_final_infinity_uses_partial_search_incumbent(self):
+        r=bounds("Cbc0005I Partial search - best objective 109.7 (best possible 100.1), took 400 nodes (300.50 seconds)\nResult - Stopped on time limit\nObjective value: 1e50\nLower bound: 100.101\n")
+        self.assertEqual(r["upper_CNY"],109.7)
+        self.assertEqual(r["lower_CNY"],100.101)
+        self.assertIn("300.50",r["source"]["upper"])
+
