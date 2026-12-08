@@ -1,0 +1,54 @@
+Welcome to the CBC MILP Solver 
+Version: 2.10.3 
+Build Date: Dec 15 2019 
+
+command line - C:\Users\lenovo\Documents\ChatGPT\大创\u11r08-env\Lib\site-packages\pulp\apis\../solverdir/cbc/win/i64/cbc.exe model.mps -primalTolerance 1e-9 -integerTolerance 1e-9 -ratioGap 0 -allowableGap 0 -threads 0 -branch -printingOptions all -solution solution.txt -saveSolution solution.bin -quit (default strategy 1)
+At line 2 NAME          MODEL
+At line 3 ROWS
+At line 2527 COLUMNS
+At line 9254 RHS
+At line 11777 BOUNDS
+At line 11948 ENDATA
+Problem MODEL has 2522 rows, 1683 columns and 5548 elements
+Coin0008I MODEL read with 0 errors
+primalTolerance was changed from 1e-07 to 1e-09
+integerTolerance was changed from 1e-07 to 1e-09
+ratioGap was changed from 0 to 0
+allowableGap was changed from 1e-10 to 0
+Continuous objective value is 7.11422e+06 - 0.01 seconds
+Cgl0003I 0 fixed, 0 tightened bounds, 168 strengthened rows, 0 substitutions
+Cgl0004I processed model has 1509 rows, 1151 columns (168 integer (168 of which binary)) and 3832 elements
+Cbc0038I Initial state - 58 integers unsatisfied sum - 11.0757
+Cbc0038I Pass   1: suminf.    0.00000 (0) obj. 2.21163e+07 iterations 324
+Cbc0038I Solution found of 2.21163e+07
+Cbc0038I Relaxing continuous gives 2.18867e+07
+Cbc0038I Before mini branch and bound, 110 integers at bound fixed and 469 continuous
+Cbc0038I Full problem 1509 rows 1151 columns, reduced to 591 rows 314 columns
+Cbc0038I Mini branch and bound improved solution from 2.18867e+07 to 7.11422e+06 (0.05 seconds)
+Cbc0038I After 0.05 seconds - Feasibility pump exiting with objective of 7.11422e+06 - took 0.02 seconds
+Cbc0012I Integer solution of 7114221.8 found by feasibility pump after 0 iterations and 0 nodes (0.05 seconds)
+Cbc0038I Full problem 1509 rows 1151 columns, reduced to 1176 rows 928 columns - 58 fixed gives 1000, 810 - still too large
+Cbc0038I Full problem 1509 rows 1151 columns, reduced to 988 rows 798 columns - too large
+Cbc0001I Search completed - best objective 7114221.822433967, took 0 iterations and 0 nodes (0.06 seconds)
+Cbc0035I Maximum depth 0, 0 variables fixed on reduced cost
+Cuts at root node changed objective from 7.11422e+06 to 7.11422e+06
+Probing was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Gomory was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Knapsack was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+Clique was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+MixedIntegerRounding2 was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+FlowCover was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+TwoMirCuts was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+ZeroHalf was tried 0 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.000 seconds)
+
+Result - Optimal solution found
+
+Objective value:                7114221.82243397
+Enumerated nodes:               0
+Total iterations:               0
+Time (CPU seconds):             0.09
+Time (Wallclock seconds):       0.09
+
+Option for printingOptions changed from normal to all
+Total time (CPU seconds):       0.11   (Wallclock seconds):       0.11
+

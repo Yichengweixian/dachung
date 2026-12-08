@@ -76,3 +76,5 @@ results/master_revalidation_v01/、results/optimization/U06-master-v01/、docs/m
 2026-10-05 | U11R15稳定次级规则 | 冻结6339项依赖后，对四通道minimax加"min Σ|w−c|/c（L1）→按date_UTC打钉"的确定性层级，并以L∞为预声明对照；3 seed × 2规则 × 2求解器，459次LP、0调度 | complete/refuted：三seed首级均reachable（精确上界≤2.28e-15），两求解器50级目标差≤3.98e-10、最终权重差≤2.59e-9天、另进程重解差0，规则给出唯一可复现权重；但seed42的E=1.008726个百分点超1.0门槛，H1=refuted；H2亦refuted（42成本、7缺供、2026两项均劣于计数基线）。结构上L1稀疏并触界（移动11—15天，seed42有5天压到0.5c），L∞移动全部48天且E=0.557/0.623/0.357全通过，但按冻结判据只作对照、不换主规则 | results/annual/U11R15-v03/、U11R15-v03-independent-audit-v02.json（passed，6613哈希/509源日/0求解调用）；15专项与164全量测试通过。v01前置计数校验误用effective_days（0 LP）、v02因运行中编辑审计脚本触发源码漂移闸门（459 LP完成），均blocked/invalid保留；审计v01脚本Decimal+str错误报告保留，v02审计通过。旧判定与冻结文件不变，无PPT，按持续授权提交推送。
 
 2026-12-08 | U15 固定储能跨日对照 | complete/supported | U15-v02 两次 Optimal；B−A 成本 -142891.83 元，弃电 -189.213 MWh，缺供 -3.532 MWh。v01 参数绑定失败，0 次求解。详见 instructions/studies/U15-week-storage/findings.md。
+
+2026-12-08 | U16-v01 周内联合选型 | complete/supported | 4 次 Optimal，锁定重现 U15。允许跨日后，自由配置由 907.874 MWh / 53.480 MW 变为 490.382 MWh / 48.940 MW，成本降低 749127.34 元，弃电、缺供均保持零。3 项专项、169 项全量测试通过。见 instructions/studies/U16-week-joint/findings.md。
