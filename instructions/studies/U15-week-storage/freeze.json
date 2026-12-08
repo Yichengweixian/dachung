@@ -1,0 +1,13 @@
+{
+  "P_MW": 25,
+  "sha256": {
+    "data/processed/U10-master-v01/input_168h.csv": "b0beb3053311a87b76ac50208d935a7781cd1eb867074453ff8436f207e8f430",
+    "config/storage.json": "3c2a46edcfcc877f1ed13a2c12f9393a0df8bc8dab645830736844b243ba6172",
+    "config/optimization.json": "d33a065d19675ec041d9c23c3d890d2b2fa117d430d7de9f1af131fa391b924f",
+    "config/no_storage.json": "1871672aa6c0c973b4d2194a8cc03d00f12b1acad1319f881efc0b950ee58f5d",
+    "config/economics.json": "0d289528fb4f31d2169a07a06c62a649de8688fe4126a1947d8c40a5207202f5"
+  },
+  "formal_budget": 2,
+  "verdict": null,
+  "E_MWh": 70
+}

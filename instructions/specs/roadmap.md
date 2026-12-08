@@ -126,3 +126,5 @@ U00 → U06 → U07 → U08。完成后即可支撑一次有"优化模型 + 渗�
 - 多目标优化（成本 vs 消纳率 Pareto 前沿）
 - 园区综合能源、新能源基地外送专项场景
 - 季节性长时储能与周级电量平衡
+
+- U15 固定储能一周跨日对照，见 instructions/studies/U15-week-storage/decision-rule.md。

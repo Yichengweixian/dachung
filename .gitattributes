@@ -54,3 +54,6 @@ scripts/freeze_proxy_energy_feasibility.py -text
 scripts/audit_proxy_energy_feasibility.py -text
 scripts/audit_u11r14_publication.py -text
 tests/test_proxy_energy_feasibility.py -text
+
+results/optimization/U15-*/** -text
+instructions/studies/U15-week-storage/** -text
