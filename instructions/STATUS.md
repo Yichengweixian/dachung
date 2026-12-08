@@ -164,3 +164,5 @@ U00仅有baseline_manifest及基线测试，不冒充全部正式验收。
 | 真实数据（NASA POWER） | not_started | U10 建立下载与转换管线 |
 
 状态字段与科研判定分开：工程可用 `not_started / in_progress / blocked / complete`；`complete` 只代表工作做完，不自动表示研究结论 supported。
+
+2026-12-08 | U15 固定储能跨日对照 | complete/supported | U15-v02 两次 Optimal；B−A 成本 -142891.83 元，弃电 -189.213 MWh，缺供 -3.532 MWh。v01 参数绑定失败，0 次求解。详见 instructions/studies/U15-week-storage/findings.md。

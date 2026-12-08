@@ -39,3 +39,5 @@
 - 2026-09-23 T4：六份修订材料和86行出处同步完成，最终check04为consistency_passed，56项测试通过；历史研究判定不变。机器抽样不等于decision-rule C外部换人审查，正式排版和新UI集成不在本轮范围。
 - 2026-09-27 U11R08：三个N均在三seed下满足2%输入电量门槛；附加比例重建没有共同N满足1个百分点。下一步只研究代表日选取，不改权重流程和验收标准。
 - 2026-09-28 U11R09：使用R08正式权重重新完成全部调度；D九组均通过，E在N12/seed7、N24/seed7、N48/seed42超标，无共同N，complete/inconclusive。独立只读审计通过；下一步只研究代表日选取。
+
+2026-12-08 | U15 固定储能跨日对照 | complete/supported | U15-v02 两次 Optimal；B−A 成本 -142891.83 元，弃电 -189.213 MWh，缺供 -3.532 MWh。v01 参数绑定失败，0 次求解。详见 instructions/studies/U15-week-storage/findings.md。
