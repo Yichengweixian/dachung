@@ -1,0 +1,41 @@
+{
+  "A": {
+    "case": "surplus_A_small",
+    "E_MWh": 490.3815789471967,
+    "P_MW": 48.93999999999999,
+    "thermal_cost_CNY": 4127113.3898337525,
+    "curtailment_cost_CNY": 556386.7560637668,
+    "load_shedding_cost_CNY": 0.0,
+    "storage_variable_om_CNY": 17106.657206368196,
+    "storage_investment_allocated_CNY": 751974.2129400194,
+    "storage_fixed_om_CNY": 156104.70367694803,
+    "total_cost_CNY": 5608685.719720855,
+    "curtailment_MWh": 2781.9337803188337,
+    "unserved_MWh": 0.0,
+    "unserved_hours": 0,
+    "max_unserved_MW": 0.0
+  },
+  "B": {
+    "case": "surplus_B_small",
+    "E_MWh": 490.3815789471967,
+    "P_MW": 48.93999999999999,
+    "thermal_cost_CNY": 3883612.932499786,
+    "curtailment_cost_CNY": 411376.1750000165,
+    "load_shedding_cost_CNY": 0.0,
+    "storage_variable_om_CNY": 19822.239250006936,
+    "storage_investment_allocated_CNY": 751974.2129400194,
+    "storage_fixed_om_CNY": 156104.70367694803,
+    "total_cost_CNY": 5222890.263366777,
+    "curtailment_MWh": 2056.8808750000826,
+    "unserved_MWh": 0.0,
+    "unserved_hours": 0,
+    "max_unserved_MW": 0.0
+  },
+  "B_minus_A": {
+    "total_cost_CNY": -385795.4563540779,
+    "curtailment_MWh": -725.0529053187511,
+    "unserved_MWh": 0.0,
+    "unserved_hours": 0,
+    "max_unserved_MW": 0.0
+  }
+}

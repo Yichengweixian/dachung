@@ -1,0 +1,22 @@
+{
+  "mps_sha256": "6cbb7dd9bb5a8c474cc805bb7e031d0d674abc2a4d8f3b6ae48464815e1b5c8e",
+  "columns_sha256": "fbc9bb6edaada05cef06b8d91d965aaaf6d7cab8f6923dbd5d154af77be8af5c",
+  "rows": 2522,
+  "columns": 1683,
+  "binary": 168,
+  "objective": "minimize",
+  "offset": 0,
+  "weekly_capacity_coefficients": {
+    "energy_capacity_MWh": 1784.9775633199138,
+    "power_capacity_MW": 669.3665862449676
+  },
+  "options": {
+    "time_limit": 300.0,
+    "mip_rel_gap": 0.0,
+    "mip_abs_gap": 0.0,
+    "mip_feasibility_tolerance": 1e-09,
+    "primal_feasibility_tolerance": 1e-09,
+    "threads": 1
+  },
+  "formal_invocations": 1
+}

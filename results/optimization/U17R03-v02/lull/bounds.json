@@ -1,0 +1,11 @@
+{
+  "status": "Optimal",
+  "run_status": "HighsStatus.kOk",
+  "optimal": true,
+  "feasible": true,
+  "elapsed_seconds": 0.0698021999996854,
+  "upper_CNY": 6504233.700827409,
+  "lower_CNY": 6504233.700827408,
+  "native_relative_gap": 0.0,
+  "nodes": 1
+}

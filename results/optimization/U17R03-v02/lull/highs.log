@@ -1,0 +1,54 @@
+Running HiGHS 1.12.0 (git hash: 4f96ee8): Copyright (c) 2025 HiGHS under MIT licence terms
+Number of BV entries in BOUNDS section is 168
+MIP model has 2522 rows; 1683 cols; 5548 nonzeros; 168 integer variables (168 binary)
+Coefficient ranges:
+  Matrix  [1e-01, 5e+01]
+  Cost    [1e+01, 1e+04]
+  Bound   [1e+00, 5e+02]
+  RHS     [1e-01, 2e+02]
+Presolving model
+1676 rows, 1218 cols, 3563 nonzeros  0s
+1004 rows, 1214 cols, 2887 nonzeros  0s
+833 rows, 1155 cols, 2490 nonzeros  0s
+Presolve reductions: rows 833(-1689); columns 1155(-528); nonzeros 2490(-3058) 
+
+Solving MIP model with:
+   833 rows
+   1155 cols (168 binary, 0 integer, 0 implied int., 987 continuous, 0 domain fixed)
+   2490 nonzeros
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   2677320.916617  inf                  inf        0      0      0         0     0.0s
+ R       0       0         0   0.00%   6504233.700827  8279284.665364    21.44%        0      0      0       547     0.0s
+ C       0       0         0   0.00%   6504233.700827  7958241.971128    18.27%      181     50      0       648     0.0s
+ L       0       0         0   0.00%   6504233.700827  6504233.700827     0.00%      181     50      0       648     0.1s
+         1       0         1 100.00%   6504233.700827  6504233.700827     0.00%      181     50      0       700     0.1s
+
+Solving report
+  Model             model
+  Status            Optimal
+  Primal bound      6504233.70083
+  Dual bound        6504233.70083
+  Gap               0%
+  P-D integral      0.00912843337157
+  Solution status   feasible
+                    6504233.70083 (objective)
+                    0 (bound viol.)
+                    2.33146835171e-15 (int. viol.)
+                    0 (row viol.)
+  Timing            0.07
+  Max sub-MIP depth 1
+  Nodes             1
+  Repair LPs        0
+  LP iterations     700
+                    0 (strong br.)
+                    101 (separation)
+                    52 (heuristics)
+Writing the solution to C:\Users\lenovo\.codex\worktrees\small-b\dachung\results\optimization\U17R03-v02\lull\highs.sol
