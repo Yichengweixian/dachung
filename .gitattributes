@@ -72,3 +72,6 @@ instructions/studies/U17R02-surplus-highs/** -text
 
 results/optimization/U17R03-*/** -text
 instructions/studies/U17R03-small-b/** -text
+
+results/optimization/U17R04-*/** -text
+instructions/studies/U17R04-peak-security/** -text

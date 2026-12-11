@@ -150,3 +150,5 @@ U00 → U06 → U07 → U08。完成后即可支撑一次有"优化模型 + 渗�
 - U17R03 三个验证周的小配置 B 调度。
 
 2026-12-11 | U17R03-v02 | complete/supported | 小配置 B 三周各一次 Optimal 且通过审计。富余周和低风低光周零缺供，高峰周最优调度缺供 161.7969 MWh、8 小时、峰值 48 MW。富余周 B 比 A 节省 385795.46 元。详见 instructions/studies/U17R03-small-b/findings.md。
+
+- U17R04 高峰周保供诊断。
