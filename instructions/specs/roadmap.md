@@ -146,3 +146,5 @@ U00 → U06 → U07 → U08。完成后即可支撑一次有"优化模型 + 渗�
 - U17R02 富余周每日归位小配置 HiGHS 原生单案交叉求解。
 
 2026-12-11 | U17R02-v01 | complete/supported | surplus_A_small 原 MPS 经 HiGHS 一次求解 Optimal，周成本 5608685.72 元，弃电 2781.933780 MWh，缺供 0；168 小时整数调度通过独立审计。详见 instructions/studies/U17R02-surplus-highs/findings.md。
+
+- U17R03 三个验证周的小配置 B 调度。
