@@ -142,3 +142,5 @@ U00 → U06 → U07 → U08。完成后即可支撑一次有"优化模型 + 渗�
 - U17R01 单案 300 秒时限诊断，独立于 U17 验收。
 
 2026-12-08 | U17R01-v01 单案 300 秒诊断 | complete/inconclusive | surplus_A_small 未证明 Optimal；CBC 搜索 300.50 秒，上界约 5608685.7 元、下界 5608283.593 元。保存向量互斥失败，未取得可审计的整数调度。仅一次正式调用，详见 instructions/studies/U17R01-surplus-time-limit/findings.md。
+
+- U17R02 富余周每日归位小配置 HiGHS 原生单案交叉求解。

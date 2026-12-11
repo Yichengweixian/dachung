@@ -1,0 +1,28 @@
+{
+  "outer_timeout": 330,
+  "budget": 1,
+  "time_limit": 300,
+  "sha256": {
+    "results/annual/U11R02-v01/input_8760h.csv": "c31861c793f17590e19cddaeefd64a0e7acec802aaa5f40a32dce89dbfe1f482",
+    "results/optimization/U16-v01/summary.csv": "a3d310146c7c76be072d699f7f76d0f368762a868b031f7736978ae5c7f610f1",
+    "data/raw/U10-master-v01/main/request.json": "310e8a68272dbb68aab6e0601bf2e4d7cd6338e9c8cb43c231f4cee9ce482ed4",
+    "config/economics.json": "0d289528fb4f31d2169a07a06c62a649de8688fe4126a1947d8c40a5207202f5",
+    "config/no_storage.json": "1871672aa6c0c973b4d2194a8cc03d00f12b1acad1319f881efc0b950ee58f5d",
+    "config/optimization.json": "d33a065d19675ec041d9c23c3d890d2b2fa117d430d7de9f1af131fa391b924f",
+    "config/storage.json": "3c2a46edcfcc877f1ed13a2c12f9393a0df8bc8dab645830736844b243ba6172",
+    "src/cbc_full_precision.py": "417ebe161ab07aeda68c8a7d2f5c13234c75c4e027c44970532e92b099bd9e0e",
+    "src/joint_capacity_optimization.py": "7414c9c0f74a2725d1a656196ba7cc636ed42cbc9514ef34635e104477c07cba",
+    "src/week_transfer.py": "98be2efb3dc339cda3505e28a7360a1f61a37acd1a4b8c9af41a6cb9b93d9925",
+    "run_week_joint.py": "bdf0a3d124be0cb17ebccd54d9be310fd8b23563826853b52a0461c3b77f1a6b",
+    "run_week_storage.py": "1a035811f019bcbdbf4e926c92bf4b0f128978e8fd2a48e87a6211cc4406aa17",
+    "src/optimization_validation.py": "96142d85974804a527117a1e44ddf417dc5725cdbad5672bbe8e058aba1e5eeb",
+    "instructions/studies/U17-week-transfer/decision-rule.md": "099912f38223219121b7072558329f02314fa9ae079f51974242e78c8646f185",
+    "instructions/studies/U17-week-transfer/freeze.json": "b03e40340463a681d16726c9dc0fefe6895adb543fd2618e81a71ad57edc9eb3",
+    "results/optimization/U17-v01/surplus_input.csv": "8e1fa0206d31149caa642498a431b446acf3842876595974592f12728f93b976",
+    "results/optimization/U17-v01/run_manifest.json": "ba0b12056e7049f7cb2ef721c0bb604ce0d230eed306f9b2b83440ef1b2b22a3",
+    "run_week_transfer.py": "9113a90f197814492cfd46d49550e6147a5f698325761ad8281773959c27d446",
+    "results/optimization/U17R01-v01/model.mps": "052b707282bcfe82be7190081bc238cb5826aaf471da43db35256d11ed0e8048",
+    "results/optimization/U17R01-v01/columns.json": "fbc9bb6edaada05cef06b8d91d965aaaf6d7cab8f6923dbd5d154af77be8af5c",
+    "results/optimization/U17R01-v01/run_manifest.json": "e2ca60c0cbc4a61d3ba20854701a715af5665d24c7f3b2726da5fd7db77cb8b6"
+  }
+}

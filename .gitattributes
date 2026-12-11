@@ -66,3 +66,6 @@ instructions/studies/U17-week-transfer/** -text
 
 results/optimization/U17R01-*/** -text
 instructions/studies/U17R01-surplus-time-limit/** -text
+
+results/optimization/U17R02-*/** -text
+instructions/studies/U17R02-surplus-highs/** -text
