@@ -176,3 +176,5 @@ U00仅有baseline_manifest及基线测试，不冒充全部正式验收。
 2026-12-11 | U17R02-v01 | complete/supported | surplus_A_small 原 MPS 经 HiGHS 一次求解 Optimal，周成本 5608685.72 元，弃电 2781.933780 MWh，缺供 0；168 小时整数调度通过独立审计。详见 instructions/studies/U17R02-surplus-highs/findings.md。
 
 2026-12-11 | U17R03-v02 | complete/supported | 小配置 B 三周各一次 Optimal 且通过审计。富余周和低风低光周零缺供，高峰周最优调度缺供 161.7969 MWh、8 小时、峰值 48 MW。富余周 B 比 A 节省 385795.46 元。详见 instructions/studies/U17R03-small-b/findings.md。
+
+2026-12-11 | U17R04-v01 高峰周保供 | complete/supported | 最小缺供 161.7969 MWh，与原调度相同。固定原容量零缺供 Infeasible；零缺供联合选型 914.689211 MWh / 60.12 MW，周成本 6600123.59 元。详见 instructions/studies/U17R04-peak-security/findings.md。

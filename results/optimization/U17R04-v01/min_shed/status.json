@@ -1,0 +1,10 @@
+{
+  "status": "Optimal",
+  "return_status": "HighsStatus.kOk",
+  "elapsed_seconds": 0.06046349999814993,
+  "feasible": true,
+  "objective": 161.79689999999218,
+  "unit": "MWh",
+  "lower_bound": 161.79689999999218,
+  "weekly_cost_reference": 9030366.985566873
+}

@@ -1,0 +1,9 @@
+{
+  "status": "Infeasible",
+  "return_status": "HighsStatus.kOk",
+  "elapsed_seconds": 0.0065297999972244725,
+  "feasible": false,
+  "objective": null,
+  "unit": "MW",
+  "lower_bound": null
+}

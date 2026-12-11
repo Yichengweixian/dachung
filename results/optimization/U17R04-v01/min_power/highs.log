@@ -1,0 +1,39 @@
+Running HiGHS 1.12.0 (git hash: 4f96ee8): Copyright (c) 2025 HiGHS under MIT licence terms
+Number of BV entries in BOUNDS section is 168
+Writing the model to C:\Users\lenovo\.codex\worktrees\peak-security\dachung\results\optimization\U17R04-v01\min_power\diagnostic.mps
+MIP model has 2522 rows; 1683 cols; 5548 nonzeros; 168 integer variables (168 binary)
+Coefficient ranges:
+  Matrix  [1e-01, 2e+02]
+  Cost    [1e+00, 1e+00]
+  Bound   [1e+00, 5e+02]
+  RHS     [1e-01, 2e+02]
+Presolving model
+1676 rows, 1037 cols, 3717 nonzeros  0s
+1278 rows, 973 cols, 3399 nonzeros  0s
+1074 rows, 820 cols, 2908 nonzeros  0s
+847 rows, 726 cols, 2323 nonzeros  0s
+Presolve: Infeasible
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   -inf            inf                  inf        0      0      0         0     0.0s
+
+Solving report
+  Model             model
+  Status            Infeasible
+  Primal bound      inf
+  Dual bound        -inf
+  Gap               inf
+  P-D integral      0
+  Solution status   -
+  Timing            0.01
+  Max sub-MIP depth 0
+  Nodes             0
+  Repair LPs        0
+  LP iterations     0

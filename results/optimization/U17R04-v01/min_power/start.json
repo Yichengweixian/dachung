@@ -1,0 +1,12 @@
+{
+  "stage": "min_power",
+  "options": {
+    "time_limit": 300.0,
+    "mip_rel_gap": 0.0,
+    "mip_abs_gap": 0.0,
+    "mip_feasibility_tolerance": 1e-09,
+    "primal_feasibility_tolerance": 1e-09,
+    "threads": 1
+  },
+  "version": "1.12.0"
+}

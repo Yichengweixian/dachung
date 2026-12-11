@@ -1,0 +1,10 @@
+{
+  "status": "Optimal",
+  "return_status": "HighsStatus.kOk",
+  "elapsed_seconds": 0.10633420000522165,
+  "feasible": true,
+  "objective": 6600123.585010041,
+  "unit": "CNY",
+  "lower_bound": 6600123.585010041,
+  "weekly_cost_reference": 6600123.585010041
+}

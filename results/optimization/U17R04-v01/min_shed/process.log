@@ -1,0 +1,55 @@
+Running HiGHS 1.12.0 (git hash: 4f96ee8): Copyright (c) 2025 HiGHS under MIT licence terms
+Number of BV entries in BOUNDS section is 168
+Writing the model to C:\Users\lenovo\.codex\worktrees\peak-security\dachung\results\optimization\U17R04-v01\min_shed\diagnostic.mps
+MIP model has 2522 rows; 1683 cols; 5548 nonzeros; 168 integer variables (168 binary)
+Coefficient ranges:
+  Matrix  [1e-01, 5e+01]
+  Cost    [1e+00, 1e+00]
+  Bound   [1e+00, 5e+02]
+  RHS     [1e-01, 2e+02]
+Presolving model
+1676 rows, 1204 cols, 3549 nonzeros  0s
+1004 rows, 1199 cols, 2872 nonzeros  0s
+833 rows, 1135 cols, 2470 nonzeros  0s
+Presolve reductions: rows 833(-1689); columns 1135(-548); nonzeros 2470(-3078) 
+
+Solving MIP model with:
+   833 rows
+   1135 cols (168 binary, 0 integer, 0 implied int., 967 continuous, 0 domain fixed)
+   2470 nonzeros
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   1.72            inf                  inf        0      0      0         0     0.0s
+ R       0       0         0   0.00%   161.7969        279.597975        42.13%        0      0      0       505     0.0s
+ C       0       0         0   0.00%   161.7969        248.136825        34.80%       99     29      0       550     0.0s
+ H       0       0         0   0.00%   161.7969        161.7969           0.00%      138     38      0       576     0.1s
+         1       0         1 100.00%   161.7969        161.7969           0.00%      138     38      0       576     0.1s
+
+Solving report
+  Model             model
+  Status            Optimal
+  Primal bound      161.7969
+  Dual bound        161.7969
+  Gap               0%
+  P-D integral      0.015607429165
+  Solution status   feasible
+                    161.7969 (objective)
+                    0 (bound viol.)
+                    8.17614203651e-15 (int. viol.)
+                    0 (row viol.)
+  Timing            0.06
+  Max sub-MIP depth 0
+  Nodes             1
+  Repair LPs        0
+  LP iterations     576
+                    0 (strong br.)
+                    71 (separation)
+                    0 (heuristics)
+Writing the solution to C:\Users\lenovo\.codex\worktrees\peak-security\dachung\results\optimization\U17R04-v01\min_shed\highs.sol
