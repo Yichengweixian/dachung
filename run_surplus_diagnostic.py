@@ -23,18 +23,19 @@ class ModelReady(Exception):
     """Intercept the solve boundary to use the unchanged, registered U17 algebra."""
 
 
-def export_model(data, storage, thermal, econ, out, reset_steps=DAYS[:-1]):
+def export_model(data, storage, thermal, econ, out, reset_steps=DAYS[:-1], capacity_bounds=None):
     def export(lp, solver):
         variables, *_ = lp.writeMPS(str(out/"model.mps"), rename=1)
         dump(out/"columns.json",[v.name for v in variables])
         raise ModelReady
 
     E, P = storage["energy_capacity_MWh"], storage["power_capacity_MW"]
+    el, eu, pl, pu = capacity_bounds if capacity_bounds is not None else (E, E, P, P)
     with patch.object(pulp.LpProblem,"solve",export):
         try:
             joint.solve_joint_capacity_dispatch(data,storage,thermal,asdict(econ),
-                energy_capacity_lower_MWh=E,energy_capacity_upper_MWh=E,
-                power_capacity_lower_MW=P,power_capacity_upper_MW=P,reset_steps=reset_steps)
+                energy_capacity_lower_MWh=el,energy_capacity_upper_MWh=eu,
+                power_capacity_lower_MW=pl,power_capacity_upper_MW=pu,reset_steps=reset_steps)
         except ModelReady:
             return
     raise RuntimeError("Missing MPS export")

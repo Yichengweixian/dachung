@@ -88,7 +88,7 @@ def worker(out, model_dir=OLD, manifest=None, expected_rows=2528):
 
 
 def audit(out, manifest=None, input_path=ROOT/"results/optimization/U17-v01/surplus_input.csv",
-          resets=DAYS, case="surplus_A_small"):
+          resets=DAYS, case="surplus_A_small", cost_reference=None):
     old=manifest if manifest is not None else load(OLD/"run_manifest.json")
     v=load(out/"primal.json")
     data=pd.read_csv(input_path,float_precision="round_trip")
@@ -106,7 +106,7 @@ def audit(out, manifest=None, input_path=ROOT/"results/optimization/U17-v01/surp
     if max(err,(saved.charge-power*mode).max(),(saved.discharge-power*(1-mode)).max())>=1e-6:
         raise ValueError("Integer mode audit failed")
     row,report=readback(saved,data,old["storage"],old["thermal"],EconomicParameters(**old["economics"]),
-                        {"precision":{"native_objective":load(out/"bounds.json")["upper_CNY"]}},resets,case)
+                        {"precision":{"native_objective":load(out/"bounds.json")["upper_CNY"] if cost_reference is None else cost_reference}},resets,case)
     dump(out/"audit.json",dict(**report,integer_error=err,metrics=row))
 
 
