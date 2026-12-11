@@ -26,12 +26,12 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def verify(lp, names, manifest):
+def verify(lp, names, manifest, expected_rows=2528):
     expected = {f"{f}_{i:04d}" for f in (*FIELDS,"charge_mode") for i in range(168)}
     expected.update(f"energy_{i:04d}" for i in range(169))
     expected.update(("energy_capacity_MWh","power_capacity_MW"))
     if (names != sorted(expected) or lp.col_names_ != [f"X{i:07d}" for i in range(len(names))]
-            or lp.sense_!=hs.ObjSense.kMinimize or lp.offset_!=0 or lp.num_row_!=2528):
+            or lp.sense_!=hs.ObjSense.kMinimize or lp.offset_!=0 or lp.num_row_!=expected_rows):
         raise ValueError("MPS schema or objective mismatch")
     e=EconomicParameters(**manifest["economics"])
     rate=1000*168/e.hours_per_year*(capital_recovery_factor(e.discount_rate,e.storage_lifetime_years)
@@ -56,20 +56,20 @@ def verify(lp, names, manifest):
     return {k:coeff[k] for k in ("energy_capacity_MWh","power_capacity_MW")}
 
 
-def worker(out):
+def worker(out, model_dir=OLD, manifest=None, expected_rows=2528):
     native=hs._Highs()
-    old=load(OLD/"run_manifest.json")
-    names=load(OLD/"columns.json")
-    if native.version()!="1.12.0" or sha(OLD/"model.mps")!=old["model_sha256"] or sha(OLD/"columns.json")!=old["artifacts"]["columns.json"]:
+    old=manifest if manifest is not None else load(OLD/"run_manifest.json")
+    names=load(model_dir/"columns.json")
+    if native.version()!="1.12.0" or sha(model_dir/"model.mps")!=old["model_sha256"] or sha(model_dir/"columns.json")!=old["artifacts"]["columns.json"]:
         raise ValueError("Archive/version mismatch")
     for key,val in dict(**OPTIONS,log_file=str(out/"highs.log")).items():
         if native.setOptionValue(key,val)!=hs.HighsStatus.kOk:
             raise ValueError(key)
-    if native.readModel(str(OLD/"model.mps"))!=hs.HighsStatus.kOk:
+    if native.readModel(str(model_dir/"model.mps"))!=hs.HighsStatus.kOk:
         raise ValueError("MPS read failed")
-    coefficients=verify(native.getLp(),names,old)
-    dump(out/"preflight.json",dict(mps_sha256=sha(OLD/"model.mps"),columns_sha256=sha(OLD/"columns.json"),
-         rows=2528,columns=len(names),binary=168,objective="minimize",offset=0,
+    coefficients=verify(native.getLp(),names,old,expected_rows)
+    dump(out/"preflight.json",dict(mps_sha256=sha(model_dir/"model.mps"),columns_sha256=sha(model_dir/"columns.json"),
+         rows=expected_rows,columns=len(names),binary=168,objective="minimize",offset=0,
          weekly_capacity_coefficients=coefficients,options=OPTIONS,formal_invocations=1))
     start=perf_counter()
     rc=native.run()
@@ -87,10 +87,11 @@ def worker(out):
         dump(out/"primal.json",dict(zip(names,native.getSolution().col_value)))
 
 
-def audit(out):
-    old=load(OLD/"run_manifest.json")
+def audit(out, manifest=None, input_path=ROOT/"results/optimization/U17-v01/surplus_input.csv",
+          resets=DAYS, case="surplus_A_small"):
+    old=manifest if manifest is not None else load(OLD/"run_manifest.json")
     v=load(out/"primal.json")
-    data=pd.read_csv(ROOT/"results/optimization/U17-v01/surplus_input.csv",float_precision="round_trip")
+    data=pd.read_csv(input_path,float_precision="round_trip")
     q=data.rename(columns=dict(wind="wind_available",solar="solar_available")).copy()
     for f in (*FIELDS,"charge_mode"):
         q[f]=[v[f"{f}_{i:04d}"] for i in range(168)]
@@ -105,7 +106,7 @@ def audit(out):
     if max(err,(saved.charge-power*mode).max(),(saved.discharge-power*(1-mode)).max())>=1e-6:
         raise ValueError("Integer mode audit failed")
     row,report=readback(saved,data,old["storage"],old["thermal"],EconomicParameters(**old["economics"]),
-                        {"precision":{"native_objective":load(out/"bounds.json")["upper_CNY"]}},DAYS,"surplus_A_small")
+                        {"precision":{"native_objective":load(out/"bounds.json")["upper_CNY"]}},resets,case)
     dump(out/"audit.json",dict(**report,integer_error=err,metrics=row))
 
 
