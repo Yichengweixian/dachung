@@ -48,7 +48,9 @@ def verify(lp, names, manifest, expected_rows=2528):
         if binary and (lp.col_lower_[i],lp.col_upper_[i])!=(0.,1.):
             raise ValueError(name)
         if name in ("energy_capacity_MWh","power_capacity_MW"):
-            if max(abs(x-manifest["storage"][name]) for x in (lp.col_lower_[i],lp.col_upper_[i]))>=1e-6:
+            target = manifest["storage"][name]
+            low, high = manifest.get("design_bounds", {}).get(name, (target, target))
+            if max(abs(lp.col_lower_[i]-low), abs(lp.col_upper_[i]-high)) >= 1e-6:
                 raise ValueError(name)
         key=name if name in coeff else name.rsplit("_",1)[0]
         if not math.isclose(lp.col_cost_[i],coeff.get(key,0.),abs_tol=1e-8,rel_tol=0):
