@@ -49,7 +49,7 @@ def archived(case, data, storage, thermal, econ, resets):
     return row,report,solver
 
 
-def execute(out,case,path,storage,thermal,econ,resets,upper):
+def execute(out,case,path,storage,thermal,econ,resets,upper, relative_gap=0.):
     out.mkdir()
     E,P=storage["energy_capacity_MWh"],storage["power_capacity_MW"]
     limits=(0,upper[0],0,upper[1]) if case.endswith("free") else (E,E,P,P)
@@ -57,6 +57,7 @@ def execute(out,case,path,storage,thermal,econ,resets,upper):
     meta=dict(storage=storage,thermal=thermal,economics=asdict(econ),reset_steps=resets,
               design_bounds=dict(energy_capacity_MWh=limits[:2],power_capacity_MW=limits[2:]),
               model_sha256=sha(out/"model.mps"),artifacts={"columns.json":sha(out/"columns.json")})
+    meta["relative_gap"] = relative_gap
     dump(out/"case.json",meta)
     with (out/"process.log").open("wb") as log:
         subprocess.run([sys.executable,__file__,"--worker",str(out)],stdout=log,stderr=subprocess.STDOUT,

@@ -64,7 +64,8 @@ def worker(out, model_dir=OLD, manifest=None, expected_rows=2528):
     names=load(model_dir/"columns.json")
     if native.version()!="1.12.0" or sha(model_dir/"model.mps")!=old["model_sha256"] or sha(model_dir/"columns.json")!=old["artifacts"]["columns.json"]:
         raise ValueError("Archive/version mismatch")
-    for key,val in dict(**OPTIONS,log_file=str(out/"highs.log")).items():
+    options = dict(OPTIONS, mip_rel_gap=old.get("relative_gap", 0.))
+    for key,val in dict(**options,log_file=str(out/"highs.log")).items():
         if native.setOptionValue(key,val)!=hs.HighsStatus.kOk:
             raise ValueError(key)
     if native.readModel(str(model_dir/"model.mps"))!=hs.HighsStatus.kOk:
@@ -72,7 +73,7 @@ def worker(out, model_dir=OLD, manifest=None, expected_rows=2528):
     coefficients=verify(native.getLp(),names,old,expected_rows)
     dump(out/"preflight.json",dict(mps_sha256=sha(model_dir/"model.mps"),columns_sha256=sha(model_dir/"columns.json"),
          rows=expected_rows,columns=len(names),binary=168,objective="minimize",offset=0,
-         weekly_capacity_coefficients=coefficients,options=OPTIONS,formal_invocations=1))
+         weekly_capacity_coefficients=coefficients,options=options,formal_invocations=1))
     start=perf_counter()
     rc=native.run()
     info=native.getInfo()
