@@ -78,3 +78,6 @@ instructions/studies/U17R04-peak-security/** -text
 
 results/optimization/U17R05-*/** -text
 instructions/studies/U17R05-matrix/** -text
+
+results/optimization/U17R06-*/** -text
+instructions/studies/U17R06-gap/** -text

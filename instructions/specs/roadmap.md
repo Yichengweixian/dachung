@@ -158,3 +158,5 @@ U00 → U06 → U07 → U08。完成后即可支撑一次有"优化模型 + 渗�
 - U17R05 补齐三周成本对照，见 studies/U17R05-matrix/。
 
 2026-12-13 | U17R05-v01 | blocked/invalid | 复核 6 组、新增固定 6 组 Optimal。第 7 次正式调用富余周自由 A 达时限，候选可行未证最优，5 案未运行。见 instructions/studies/U17R05-matrix/findings.md。
+
+- U17R06 预注册三周自由选型相对间隙 0.02%，见 studies/U17R06-gap/。
