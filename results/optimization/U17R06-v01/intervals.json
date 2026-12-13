@@ -1,0 +1,107 @@
+{
+  "surplus_small": {
+    "savings_min_CNY": 385795.4563540779,
+    "savings_max_CNY": 385795.4563540779,
+    "comparison": "clear"
+  },
+  "surplus_large": {
+    "savings_min_CNY": 51349.49264297634,
+    "savings_max_CNY": 51349.49264297634,
+    "comparison": "clear"
+  },
+  "lull_small": {
+    "savings_min_CNY": 1645965.5483495472,
+    "savings_max_CNY": 1645965.548349549,
+    "comparison": "clear"
+  },
+  "lull_large": {
+    "savings_min_CNY": 14643.180800516158,
+    "savings_max_CNY": 14643.180800516158,
+    "comparison": "clear"
+  },
+  "peak_small": {
+    "savings_min_CNY": 2527087.185913232,
+    "savings_max_CNY": 2527087.185913233,
+    "comparison": "clear"
+  },
+  "peak_large": {
+    "savings_min_CNY": 115272.65962774865,
+    "savings_max_CNY": 115272.65962774865,
+    "comparison": "clear"
+  },
+  "surplus_A_free_vs_large": {
+    "savings_min_CNY": 253481.57569558546,
+    "savings_max_CNY": 254602.01799642388,
+    "comparison": "clear"
+  },
+  "surplus_A_free_vs_small": {
+    "savings_min_CNY": 3966.0628594774753,
+    "savings_max_CNY": 5086.505160315894,
+    "comparison": "clear"
+  },
+  "surplus_B_free_vs_large": {
+    "savings_min_CNY": 689072.431596227,
+    "savings_max_CNY": 690044.6719916202,
+    "comparison": "clear"
+  },
+  "surplus_B_free_vs_small": {
+    "savings_min_CNY": 105110.95504901744,
+    "savings_max_CNY": 106083.19544441067,
+    "comparison": "clear"
+  },
+  "surplus_free": {
+    "savings_min_CNY": 485819.90624277946,
+    "savings_max_CNY": 487912.5889390111,
+    "comparison": "clear"
+  },
+  "lull_A_free_vs_large": {
+    "savings_min_CNY": 203625.98156463075,
+    "savings_max_CNY": 203803.0755527038,
+    "comparison": "clear"
+  },
+  "lull_A_free_vs_small": {
+    "savings_min_CNY": 1094295.3010501638,
+    "savings_max_CNY": 1094472.3950382378,
+    "comparison": "clear"
+  },
+  "lull_B_free_vs_large": {
+    "savings_min_CNY": 861212.3872824172,
+    "savings_max_CNY": 861212.3872824172,
+    "comparison": "clear"
+  },
+  "lull_B_free_vs_small": {
+    "savings_min_CNY": 120559.33921891823,
+    "savings_max_CNY": 120559.33921891917,
+    "comparison": "clear"
+  },
+  "lull_free": {
+    "savings_min_CNY": 672052.4925302295,
+    "savings_max_CNY": 672229.5865183026,
+    "comparison": "clear"
+  },
+  "peak_A_free_vs_large": {
+    "savings_min_CNY": 14796.577580858022,
+    "savings_max_CNY": 14796.577580858022,
+    "comparison": "clear"
+  },
+  "peak_A_free_vs_small": {
+    "savings_min_CNY": 3222819.8854876626,
+    "savings_max_CNY": 3222819.8854876626,
+    "comparison": "clear"
+  },
+  "peak_B_free_vs_large": {
+    "savings_min_CNY": 16011.72774163261,
+    "savings_max_CNY": 16011.72774163261,
+    "comparison": "clear"
+  },
+  "peak_B_free_vs_small": {
+    "savings_min_CNY": 812220.5093629528,
+    "savings_max_CNY": 812220.5093629537,
+    "comparison": "clear"
+  },
+  "peak_free": {
+    "savings_min_CNY": 116487.80978852324,
+    "savings_max_CNY": 116487.80978852324,
+    "comparison": "clear"
+  }
+}

@@ -90,3 +90,5 @@ results/master_revalidation_v01/、results/optimization/U06-master-v01/、docs/m
 2026-12-11 | U17R04-v01 高峰周保供 | complete/supported | 最小缺供 161.7969 MWh，与原调度相同。固定原容量零缺供 Infeasible；零缺供联合选型 914.689211 MWh / 60.12 MW，周成本 6600123.59 元。详见 instructions/studies/U17R04-peak-security/findings.md。
 
 2026-12-13 | U17R05-v01 | blocked/invalid | 复核 6 组、新增固定 6 组 Optimal。第 7 次正式调用富余周自由 A 达时限，候选可行未证最优，5 案未运行。见 instructions/studies/U17R05-matrix/findings.md。
+
+2026-12-13 | U17R06-v01 | complete/supported | 12 组固定复核、6 组自由均通过 0.02% 判据，其中 3 个自由方案零间隙。三个自由 B 成本区间均低于 A，仅连续低风低光周重现 U16 容量降幅模式。专项 16/16，全量 182/182。见 instructions/studies/U17R06-gap/findings.md。
