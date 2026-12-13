@@ -156,3 +156,5 @@ U00 → U06 → U07 → U08。完成后即可支撑一次有"优化模型 + 渗�
 2026-12-11 | U17R04-v01 高峰周保供 | complete/supported | 最小缺供 161.7969 MWh，与原调度相同。固定原容量零缺供 Infeasible；零缺供联合选型 914.689211 MWh / 60.12 MW，周成本 6600123.59 元。详见 instructions/studies/U17R04-peak-security/findings.md。
 
 - U17R05 补齐三周成本对照，见 studies/U17R05-matrix/。
+
+2026-12-13 | U17R05-v01 | blocked/invalid | 复核 6 组、新增固定 6 组 Optimal。第 7 次正式调用富余周自由 A 达时限，候选可行未证最优，5 案未运行。见 instructions/studies/U17R05-matrix/findings.md。

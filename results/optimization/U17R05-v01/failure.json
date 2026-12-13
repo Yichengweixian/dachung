@@ -1,0 +1,4 @@
+{
+  "case": "surplus_A_free",
+  "error": "ValueError({'status': 'Time limit reached', 'run_status': 'HighsStatus.kWarning', 'optimal': False, 'feasible': True, 'elapsed_seconds': 300.01189389999854, 'upper_CNY': 5604634.599861415, 'lower_CNY': 5604028.216985639, 'native_relative_gap': 0.00010819311499645531, 'nodes': 111396})"
+}

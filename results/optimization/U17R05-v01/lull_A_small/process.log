@@ -1,0 +1,63 @@
+Running HiGHS 1.12.0 (git hash: 4f96ee8): Copyright (c) 2025 HiGHS under MIT licence terms
+Number of BV entries in BOUNDS section is 168
+MIP model has 2528 rows; 1683 cols; 5560 nonzeros; 168 integer variables (168 binary)
+Coefficient ranges:
+  Matrix  [1e-01, 5e+01]
+  Cost    [1e+01, 1e+04]
+  Bound   [1e+00, 5e+02]
+  RHS     [1e-01, 2e+02]
+Presolving model
+1664 rows, 1212 cols, 3539 nonzeros  0s
+992 rows, 1196 cols, 2851 nonzeros  0s
+797 rows, 1113 cols, 2406 nonzeros  0s
+Presolve reductions: rows 797(-1731); columns 1113(-570); nonzeros 2406(-3154) 
+
+Solving MIP model with:
+   797 rows
+   1113 cols (168 binary, 0 integer, 0 implied int., 945 continuous, 0 domain fixed)
+   2406 nonzeros
+
+Src: B => Branching; C => Central rounding; F => Feasibility pump; H => Heuristic;
+     I => Shifting; J => Feasibility jump; L => Sub-MIP; P => Empty MIP; R => Randomized rounding;
+     S => Solve LP; T => Evaluate node; U => Unbounded; X => User solution; Y => HiGHS solution;
+     Z => ZI Round; l => Trivial lower; p => Trivial point; u => Trivial upper; z => Trivial zero
+
+        Nodes      |    B&B Tree     |            Objective Bounds              |  Dynamic Constraints |       Work      
+Src  Proc. InQueue |  Leaves   Expl. | BestBound       BestSol              Gap |   Cuts   InLp Confl. | LpIters     Time
+
+         0       0         0   0.00%   2677320.916617  inf                  inf        0      0      0         0     0.0s
+ R       0       0         0   0.00%   8149656.53061   10099644.42781    19.31%        0      0      0       532     0.0s
+ L       0       0         0   0.00%   8150170.555916  8150236.292955     0.00%     1018     97      0       823     0.2s
+
+7.1% inactive integer columns, restarting
+Model after restart has 767 rows, 1083 cols (156 bin., 0 int., 0 impl., 927 cont., 0 dom.fix.), and 2322 nonzeros
+
+         0       0         0   0.00%   8150172.281079  8150236.292955     0.00%       60      0      0      1058     0.2s
+         0       0         0   0.00%   8150172.281079  8150236.292955     0.00%       60     38      0      1128     0.2s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+ L       0       0         0   0.00%   8150177.403756  8150199.249177     0.00%      520     76      0      1236     0.3s
+ L       0       0         0   0.00%   8150177.403756  8150199.249177     0.00%      520     55      0      1502     0.5s
+        13       0         7 100.00%   8150199.249177  8150199.249177     0.00%      534     55     18      2350     0.6s
+
+Solving report
+  Model             model
+  Status            Optimal
+  Primal bound      8150199.24918
+  Dual bound        8150199.24918
+  Gap               0%
+  P-D integral      0.0347044602657
+  Solution status   feasible
+                    8150199.24918 (objective)
+                    0 (bound viol.)
+                    1.74904535299e-12 (int. viol.)
+                    0 (row viol.)
+  Timing            0.56
+  Max sub-MIP depth 4
+  Nodes             13
+  Repair LPs        2 (2 feasible; 318 iterations)
+  LP iterations     2350
+                    211 (strong br.)
+                    414 (separation)
+                    1016 (heuristics)
+Writing the solution to C:\Users\lenovo\.codex\worktrees\u17-matrix\dachung\results\optimization\U17R05-v01\lull_A_small\highs.sol

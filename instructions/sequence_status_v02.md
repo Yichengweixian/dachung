@@ -53,3 +53,5 @@
 2026-12-11 | U17R03-v02 | complete/supported | 小配置 B 三周各一次 Optimal 且通过审计。富余周和低风低光周零缺供，高峰周最优调度缺供 161.7969 MWh、8 小时、峰值 48 MW。富余周 B 比 A 节省 385795.46 元。详见 instructions/studies/U17R03-small-b/findings.md。
 
 2026-12-11 | U17R04-v01 高峰周保供 | complete/supported | 最小缺供 161.7969 MWh，与原调度相同。固定原容量零缺供 Infeasible；零缺供联合选型 914.689211 MWh / 60.12 MW，周成本 6600123.59 元。详见 instructions/studies/U17R04-peak-security/findings.md。
+
+2026-12-13 | U17R05-v01 | blocked/invalid | 复核 6 组、新增固定 6 组 Optimal。第 7 次正式调用富余周自由 A 达时限，候选可行未证最优，5 案未运行。见 instructions/studies/U17R05-matrix/findings.md。

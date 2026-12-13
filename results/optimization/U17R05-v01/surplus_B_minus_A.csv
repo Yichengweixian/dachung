@@ -1,0 +1,3 @@
+design,total_cost_CNY,curtailment_MWh,unserved_MWh,unserved_hours,max_unserved_MW,renewable_utilization_pct
+large,-51349.49264297634,-92.47928202903768,0.0,0.0,0.0,0.8043922001622974
+small,-385795.4563540779,-725.0529053187511,0.0,0.0,0.0,6.306568227468276
