@@ -22,7 +22,9 @@ def publish(run_id):
     out=RESULTS/run_id
     m=load(out/"run_manifest.json")
     table=csv(out/"summary.csv").set_index("case")
-    if m["verdict"]!="supported" or len(comparisons(table.to_dict("index")))!=21:
+    intervals = load(out/"intervals.json") if (out/"intervals.json").exists() else {}
+    checks = intervals or comparisons(table.to_dict("index"))
+    if m["verdict"]!="supported" or len(checks)!=21:
         raise ValueError("Requires a completed matrix")
     for name,digest in (m["artifacts"]|m["case_artifacts"]).items():
         if sha(out/name)!=digest:
@@ -34,7 +36,7 @@ def publish(run_id):
         for design in DESIGNS:
             a,b=[table.loc[f"{week}_{rule}_{design}"] for rule in "AB"]
             diff={k:b[k]-a[k] for k in METRICS}
-            pairs.append(dict(design=design,**diff,**(pattern(a,b) if design=="free" else {})))
+            pairs.append(dict(design=design,**diff,**intervals.get(f"{week}_{design}",{}),**(pattern(a,b) if design=="free" else {})))
         pd.DataFrame(pairs).to_csv(out/f"{week}_B_minus_A.csv",index=False)
     diffs=[]
     for week in WEEKS:
@@ -60,7 +62,7 @@ def publish(run_id):
                 for k,rule in enumerate("AB"):
                     values=[table.loc[f"{week}_{rule}_{d}",key]/scale for d in DESIGNS]
                     bars=ax.bar(np.arange(3)+(k-.5)*.4,values,width=.38,color=COLORS[k])
-                    ax.bar_label(bars,labels=[f"{x:.2f}" if x else "0" for x in values],fontsize=8,padding=3)
+                    ax.bar_label(bars,labels=[f"{x:.2f}" if x else "0" for x in values],fontsize=7,padding=3)
                 ax.set_xticks(range(3),["Large","Small","Free"])
                 ax.set_ylabel(label)
                 ax.set_ylim(0,max(.1,ax.get_ylim()[1]*1.2))
