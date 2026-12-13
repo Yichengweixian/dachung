@@ -75,3 +75,6 @@ instructions/studies/U17R03-small-b/** -text
 
 results/optimization/U17R04-*/** -text
 instructions/studies/U17R04-peak-security/** -text
+
+results/optimization/U17R05-*/** -text
+instructions/studies/U17R05-matrix/** -text
